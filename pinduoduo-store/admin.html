@@ -4,17 +4,18 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Qadam Market — админ-панель</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /><link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /><link rel="stylesheet" href="styles.css" /><link rel="stylesheet" href="auth.css" />
 </head>
 <body class="admin-page">
   <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">Q</span><span>Qadam<span class="brand-accent">Market</span></span></a><div class="admin-header-label">АДМИН-ПАНЕЛЬ</div><a class="back-link" href="index.html">← В магазин</a></header>
-  <main class="admin-main container">
+  <section class="login-gate hidden" id="login-gate"><form class="login-card" id="login-form"><p class="eyebrow">Защищённый доступ</p><h1>Вход в админ-панель</h1><p>Введи данные пользователя, созданного в Supabase Authentication.</p><label>Email<input name="email" type="email" required placeholder="admin@example.com" /></label><label>Пароль<input name="password" type="password" required placeholder="••••••••" /></label><button class="primary-button full-width" type="submit">Войти</button><p class="login-error hidden" id="login-error"></p></form></section>
+  <main class="admin-main container" id="admin-content">
     <div class="admin-title-row"><div><p class="eyebrow">Управление магазином</p><h1>Добрый день, Томирис</h1><p class="admin-subtitle">Здесь фиксируются заказы, товары и прибыль.</p></div><button class="secondary-button" id="clear-demo" type="button">Очистить демо-заказы</button></div>
     <section class="stats-grid"><article class="stat-card"><span>Новые заказы</span><strong id="new-orders">0</strong><small>Ждут обработки</small></article><article class="stat-card"><span>Заказов всего</span><strong id="all-orders">0</strong><small>За всё время</small></article><article class="stat-card"><span>Выручка</span><strong id="revenue">0 ₸</strong><small>По выданным заказам</small></article><article class="stat-card accent-stat"><span>Товаров в каталоге</span><strong id="products-count">0</strong><small>Активные позиции</small></article></section>
     <section class="admin-panel"><div class="panel-heading"><div><p class="eyebrow">Операционная работа</p><h2>Заказы</h2></div><label class="search-box compact"><span>⌕</span><input id="order-search" type="search" placeholder="Поиск по имени или номеру" /></label></div><div class="table-wrap"><table><thead><tr><th>Заказ</th><th>Клиент</th><th>Товары</th><th>Сумма</th><th>Дата</th><th>Статус</th></tr></thead><tbody id="orders-body"></tbody></table><p class="table-empty hidden" id="orders-empty">Заказов пока нет. Сделайте тестовый заказ в магазине.</p></div></section>
     <section class="admin-panel"><div class="panel-heading"><div><p class="eyebrow">Ассортимент</p><h2>Товары</h2></div><button class="secondary-button" id="seed-products" type="button">Вернуть демо-каталог</button></div><div class="table-wrap"><table><thead><tr><th>Товар</th><th>Категория</th><th>Цена</th><th>Остаток</th><th>Активен</th></tr></thead><tbody id="products-body"></tbody></table></div></section>
     <p class="demo-warning">Демо-версия хранит данные в браузере через localStorage. Перед реальными продажами подключим серверную базу, авторизацию и оплату.</p>
   </main>
-  <div class="toast hidden" id="toast"></div><script src="data.js"></script><script src="admin.js"></script>
+  <div class="toast hidden" id="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="data.js"></script><script src="supabase-client.js"></script><script src="admin.js"></script>
 </body>
 </html>
