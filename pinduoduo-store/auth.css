@@ -1,0 +1,8 @@
+.login-gate { min-height:calc(100vh - 78px); display:grid; place-items:center; padding:32px 16px; background:#f6f9f9; }
+.login-card { width:min(430px,100%); padding:32px; border:1px solid var(--line); border-radius:20px; background:#fff; box-shadow:var(--shadow); }
+.login-card h1 { margin:0; font-size:30px; letter-spacing:-.06em; }
+.login-card>p:not(.eyebrow):not(.login-error) { color:var(--muted); font-size:12px; line-height:1.6; }
+.login-card label { display:block; margin-top:15px; color:var(--muted); font-size:11px; font-weight:800; }
+.login-card input { display:block; width:100%; margin-top:7px; padding:12px; outline:0; border:1px solid var(--line); border-radius:10px; }
+.login-card .primary-button { margin-top:22px; }
+.login-error { margin-top:12px; color:#bb4d4d; font-size:11px; }
