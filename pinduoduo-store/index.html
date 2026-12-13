@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qadam Market — товары для дома и жизни</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">Q</span><span>Qadam<span class="brand-accent">Market</span></span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#catalog">Каталог</a>
+      <a href="#how-it-works">Как это работает</a>
+      <a class="admin-link" href="admin.html">Админ-панель</a>
+    </nav>
+    <button class="cart-button" id="open-cart" type="button" aria-label="Открыть корзину">Корзина <span class="cart-count" id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Быстрый заказ по Казахстану</p>
+        <h1>Полезные вещи,<br /><span>которые хочется оставить.</span></h1>
+        <p class="hero-text">Выбираем практичные товары, проверяем качество и привозим их с понятной ценой.</p>
+        <a class="primary-button" href="#catalog">Смотреть каталог <span>→</span></a>
+      </div>
+      <div class="hero-card">
+        <span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span>
+        <div class="hero-product-emoji">✦</div>
+        <p>Новая подборка</p><strong>Для дома и поездок</strong>
+      </div>
+    </section>
+
+    <section class="benefits container" id="how-it-works">
+      <div><span class="benefit-icon">✓</span><div><strong>Проверяем товар</strong><small>Перед выдачей заказа</small></div></div>
+      <div><span class="benefit-icon">↗</span><div><strong>Быстрая доставка</strong><small>По Казахстану</small></div></div>
+      <div><span class="benefit-icon">₸</span><div><strong>Честная цена</strong><small>Без лишних наценок</small></div></div>
+    </section>
+
+    <section class="catalog-section container" id="catalog">
+      <div class="section-heading"><div><p class="eyebrow">Qadam selection</p><h2>Каталог товаров</h2></div><div class="catalog-tools"><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Найти товар" /></label><select id="category-filter" aria-label="Фильтр по категории"><option value="all">Все категории</option></select></div></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="empty-state hidden" id="empty-state">По этому запросу пока ничего нет.</p>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Корзина">
+    <div class="drawer-header"><div><p class="eyebrow">Ваш выбор</p><h2>Корзина</h2></div><button class="icon-button" id="close-cart" type="button" aria-label="Закрыть корзину">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty"><span>🛍</span><p>Корзина пока пустая</p><small>Добавьте товары из каталога</small></div>
+    <div class="cart-footer"><div class="total-line"><span>Итого</span><strong id="cart-total">0 ₸</strong></div><button class="primary-button full-width" id="checkout-button" type="button" disabled>Оформить заказ</button></div>
+  </aside>
+
+  <div class="modal-backdrop hidden" id="checkout-modal">
+    <form class="checkout-modal" id="checkout-form">
+      <button class="icon-button modal-close" id="close-checkout" type="button" aria-label="Закрыть">×</button>
+      <p class="eyebrow">Последний шаг</p><h2>Оформить заказ</h2><p class="modal-note">Оставьте контакты, и мы подтвердим заказ.</p>
+      <label>Имя<input name="name" required placeholder="Как к вам обращаться?" /></label>
+      <label>Телефон<input name="phone" required type="tel" placeholder="+7 700 000 00 00" /></label>
+      <label>Город и адрес доставки<textarea name="address" required rows="3" placeholder="Город, улица, дом"></textarea></label>
+      <div class="checkout-summary"><span>К оплате</span><strong id="checkout-total">0 ₸</strong></div>
+      <button class="primary-button full-width" type="submit">Подтвердить заказ</button>
+    </form>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
